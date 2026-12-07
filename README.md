@@ -16,4 +16,4 @@ pip install -r requirements.txt
 streamlit run streamlit_app.py
 ```
 
-인증키는 환경변수(또는 Streamlit Cloud의 Secrets) `SEOUL_OPEN_API_KEY`, `DATA_GO_KR_BUSAN_LIB_API`, `KAKAO_REST_API_KEY`로 넣는다. 키가 없으면 서울은 시험용 키로 강남구 5곳, 부산은 예시 자료 1곳으로 동작한다.
+인증키는 환경변수(또는 Streamlit Cloud의 Secrets) `seoul_libary_APIKEY`, `DATA_GO_KR_BUSAN_LIB_API`, `KAKAO_REST_API_KEY`로 넣는다. 키가 없으면 서울은 시험용 키로 강남구 5곳, 부산은 예시 자료 1곳으로 동작한다.

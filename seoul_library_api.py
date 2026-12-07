@@ -4,7 +4,7 @@ seoul_library_api.py : 서울 열린데이터광장 Open API에서 공공도서�
 - 서울 열린데이터광장(data.seoul.go.kr) 「서울시 공공도서관 현황정보」(SeoulPublicLibraryInfo)
 - 요청 주소: http://openapi.seoul.go.kr:8088/{인증키}/json/SeoulPublicLibraryInfo/{시작}/{끝}/
   한 번에 최대 1,000건. 구 이름으로 거르는 요청 변수가 없어서 전체를 받아 구별로 거른다.
-- 인증키는 환경변수 SEOUL_OPEN_API_KEY 에서 읽는다.
+- 인증키는 환경변수 seoul_libary_APIKEY 에서 읽는다.
   없으면 시험용 키 "sample"을 쓴다(한 번에 5건까지, 실제 자료 강남구 5곳).
 - 응답 항목: LBRRY_NAME(도서관명), CODE_VALUE(구), ADRES(주소), TEL_NO(전화번호),
              HMPG_URL(홈페이지), OP_TIME(운영시간), FDRM_CLOSE_DATE(휴관일),
@@ -22,7 +22,7 @@ import requests
 
 SERVICE = "SeoulPublicLibraryInfo"
 API_URL = "http://openapi.seoul.go.kr:8088/{key}/json/" + SERVICE + "/{start}/{end}/"
-API_ENV = "SEOUL_OPEN_API_KEY"
+API_ENV = "seoul_libary_APIKEY"
 SAMPLE_KEY = "sample"   # 열린데이터광장이 공개한 시험용 키(5건까지)
 
 # 서울특별시의 자치구 25곳 (펼침 메뉴에 쓴다)

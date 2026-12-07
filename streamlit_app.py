@@ -5,7 +5,7 @@ Streamlit Community Cloud에 배포할 때 이 파일을 시작 파일(Main file
 왼쪽 메뉴에서 서울과 부산 지도를 고를 수 있다.
 
 인증키는 Streamlit Cloud의 Secrets에 넣는다(최상위 값은 환경변수로도 읽힌다).
-    SEOUL_OPEN_API_KEY = "..."
+    seoul_libary_APIKEY = "..."
     DATA_GO_KR_BUSAN_LIB_API = "..."
     KAKAO_REST_API_KEY = "..."      # 없어도 된다
 
