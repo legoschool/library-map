@@ -4,7 +4,8 @@
 
 | 파일 | 하는 일 |
 |---|---|
-| `streamlit_app.py` | 서울과 부산 지도를 한 사이트로 묶는 시작 파일 |
+| `streamlit_app.py` | 네 지역 지도를 한 사이트로 묶는 시작 파일 |
+| `address_to_latlng.py` | 주소를 입력하면 위도와 경도를 알려 주는 단독 프로그램 |
 | `geocoder.py` | 주소를 위도와 경도로 변환(카카오 로컬 API 또는 geopy Nominatim) |
 | `library_api.py` | 공공데이터포털 부산광역시 도서관 정보 API 조회 |
 | `seoul_library_api.py` | 서울 열린데이터광장 공공도서관 현황정보 API 조회 |

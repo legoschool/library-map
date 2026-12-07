@@ -75,7 +75,8 @@ def render(sido):
     # 왼쪽 설정 화면
     st.sidebar.header("조회 설정")
     sigungu = st.sidebar.selectbox("시군 선택", api.SIGUNGU[sido], key=f"sigungu_{short}")
-    basis = st.sidebar.radio("좌표 기준", [BASIS_GEOCODER, BASIS_API], key=f"basis_{short}")
+    # 도서관이 많은 시(창원 83곳)는 주소 변환에 몇 분이 걸려서 API 좌표를 기본으로 둔다.
+    basis = st.sidebar.radio("좌표 기준", [BASIS_GEOCODER, BASIS_API], index=1, key=f"basis_{short}")
     clicked = st.sidebar.button("도서관 조회", type="primary", use_container_width=True, key=f"btn_{short}")
     st.sidebar.divider()
     st.sidebar.caption("API 연동 상태")
