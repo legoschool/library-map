@@ -32,10 +32,22 @@ BUSAN_GU = [
 ]
 
 
+
+def _read_secret(name):
+    """환경변수에서 먼저 찾고, 없으면 Streamlit 설정 파일(.streamlit/secrets.toml)에서 찾는다."""
+    value = os.environ.get(name, "").strip()
+    if value:
+        return value
+    try:
+        import streamlit as st
+        return str(st.secrets.get(name, "")).strip()
+    except Exception:   # 설정 파일이 없거나 Streamlit 밖에서 실행할 때
+        return ""
+
 def get_api_key():
     """환경변수에서 인증키를 읽는다.
     포털의 '인코딩' 키(%2B 등)를 넣어도 되도록 한 번 풀어서 쓴다."""
-    key = os.environ.get(API_ENV, "").strip()
+    key = _read_secret(API_ENV)
     return unquote(key) if "%" in key else key
 
 

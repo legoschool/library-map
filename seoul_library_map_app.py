@@ -35,9 +35,20 @@ def get_all_libraries():
 
 
 @st.cache_data(ttl=24 * 3600, show_spinner=False)
+def _cached_latlng(address):
+    """찾은 좌표만 하루 동안 저장한다. 못 찾으면 예외를 내서 저장하지 않는다."""
+    pos = geocoder.address_to_latlng(address, city=CITY)
+    if pos is None:
+        raise LookupError(address)
+    return pos
+
+
 def get_latlng(address):
-    """주소를 좌표로 바꾼다(하루 동안 같은 주소는 다시 요청하지 않음)."""
-    return geocoder.address_to_latlng(address, city=CITY)
+    """주소를 좌표로 바꾼다. 못 찾으면 None."""
+    try:
+        return _cached_latlng(address)
+    except LookupError:
+        return None
 
 
 def distance_m(lat1, lng1, lat2, lng2):
@@ -136,6 +147,9 @@ def main():
     found = sum(r["lat"] is not None for r in rows)
     st.subheader(f"{shown_gu} 도서관 위치 지도")
     st.caption(f"도서관 {len(rows)}곳 중 {found}곳 표시 ({shown_basis})")
+    fallback = sum(r["source"] == "API(대체)" for r in rows)
+    if fallback:
+        st.warning(f"주소 변환 서비스가 응답하지 않아 {fallback}곳은 API 제공 좌표로 표시했어요. 10분 뒤 다시 조회해 주세요.")
     st_folium(make_map(rows), height=520, use_container_width=True, returned_objects=[])
 
     st.subheader(f"{shown_gu} 도서관 상세 현황")

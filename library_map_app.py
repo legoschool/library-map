@@ -27,9 +27,20 @@ def get_libraries(gu, use_sample):
 
 
 @st.cache_data(ttl=24 * 3600, show_spinner=False)
+def _cached_latlng(address):
+    """찾은 좌표만 하루 동안 저장한다. 못 찾으면 예외를 내서 저장하지 않는다."""
+    pos = geocoder.address_to_latlng(address)
+    if pos is None:
+        raise LookupError(address)
+    return pos
+
+
 def get_latlng(address):
-    """주소를 좌표로 바꾼다(하루 동안 같은 주소는 다시 요청하지 않음)."""
-    return geocoder.address_to_latlng(address)
+    """주소를 좌표로 바꾼다. 못 찾으면 None."""
+    try:
+        return _cached_latlng(address)
+    except LookupError:
+        return None
 
 
 def add_coordinates(libraries):

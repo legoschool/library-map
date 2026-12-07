@@ -27,11 +27,25 @@ KAKAO_KEYWORD_URL = "https://dapi.kakao.com/v2/local/search/keyword.json"
 _cache = {}
 # Nominatim 이용 규칙: 1초에 한 번까지만 요청한다.
 _last_nominatim_call = 0.0
+# Nominatim이 요청을 거절하면 이 시각까지 쉰다.
+_nominatim_paused_until = 0.0
 
+
+
+def _read_secret(name):
+    """환경변수에서 먼저 찾고, 없으면 Streamlit 설정 파일(.streamlit/secrets.toml)에서 찾는다."""
+    value = os.environ.get(name, "").strip()
+    if value:
+        return value
+    try:
+        import streamlit as st
+        return str(st.secrets.get(name, "")).strip()
+    except Exception:   # 설정 파일이 없거나 Streamlit 밖에서 실행할 때
+        return ""
 
 def get_kakao_key():
-    """환경변수에서 카카오 REST API 키를 읽는다. 없으면 빈 문자열."""
-    return os.environ.get(KAKAO_ENV, "").strip()
+    """카카오 REST API 키를 읽는다(환경변수 -> secrets.toml). 없으면 빈 문자열."""
+    return _read_secret(KAKAO_ENV)
 
 
 # 주소 앞에 이미 시·도 이름이 있으면 city를 붙이지 않는다.
@@ -106,17 +120,29 @@ def _nominatim_candidates(address, city="부산광역시"):
 
 
 def geocode_nominatim(address, city="부산광역시"):
-    """geopy Nominatim으로 주소를 좌표로 바꾼다. 못 찾으면 None."""
-    global _last_nominatim_call
+    """geopy Nominatim으로 주소를 좌표로 바꾼다. 못 찾으면 None.
+
+    Nominatim이 요청을 거절하면(요청이 많을 때 상태 코드 429, 629 등)
+    10분 동안 Nominatim을 쓰지 않고 None을 돌려준다. 프로그램은 멈추지 않는다.
+    """
+    global _last_nominatim_call, _nominatim_paused_until
+    from geopy.exc import GeopyError
     from geopy.geocoders import Nominatim
 
+    if time.time() < _nominatim_paused_until:
+        return None
     geolocator = Nominatim(user_agent="busan-library-map-class-practice")
     for query, level in _nominatim_candidates(address, city):
         wait = 1.0 - (time.time() - _last_nominatim_call)
         if wait > 0:
             time.sleep(wait)
         _last_nominatim_call = time.time()
-        loc = geolocator.geocode(query, country_codes="kr", timeout=10)
+        try:
+            loc = geolocator.geocode(query, country_codes="kr", timeout=10)
+        except GeopyError as e:
+            print(f"[Nominatim 오류] {e} -> 10분 동안 Nominatim을 쉬어요.", file=sys.stderr)
+            _nominatim_paused_until = time.time() + 600
+            return None
         if loc:
             return {
                 "lat": loc.latitude,
@@ -151,7 +177,8 @@ def address_to_latlng(address, kakao_key=None, city="부산광역시"):
     if result is None:
         result = geocode_nominatim(address, city)
 
-    _cache[(city, address)] = result
+    if result is not None:   # 못 찾은 결과는 저장하지 않아 다음에 다시 찾는다
+        _cache[(city, address)] = result
     return result
 
 

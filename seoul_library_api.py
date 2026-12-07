@@ -33,9 +33,21 @@ SEOUL_GU = [
 ]
 
 
+
+def _read_secret(name):
+    """환경변수에서 먼저 찾고, 없으면 Streamlit 설정 파일(.streamlit/secrets.toml)에서 찾는다."""
+    value = os.environ.get(name, "").strip()
+    if value:
+        return value
+    try:
+        import streamlit as st
+        return str(st.secrets.get(name, "")).strip()
+    except Exception:   # 설정 파일이 없거나 Streamlit 밖에서 실행할 때
+        return ""
+
 def get_api_key():
-    """환경변수에서 인증키를 읽는다. 없으면 빈 문자열."""
-    return os.environ.get(API_ENV, "").strip()
+    """인증키를 읽는다(환경변수 -> secrets.toml). 없으면 빈 문자열."""
+    return _read_secret(API_ENV)
 
 
 def _to_float(value):
