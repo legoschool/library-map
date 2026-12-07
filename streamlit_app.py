@@ -1,0 +1,25 @@
+"""
+streamlit_app.py : 부산과 서울 도서관 지도를 한 사이트로 묶는 첫 파일
+
+Streamlit Community Cloud에 배포할 때 이 파일을 시작 파일(Main file)로 지정한다.
+왼쪽 메뉴에서 서울과 부산 지도를 고를 수 있다.
+
+인증키는 Streamlit Cloud의 Secrets에 넣는다(최상위 값은 환경변수로도 읽힌다).
+    SEOUL_OPEN_API_KEY = "..."
+    DATA_GO_KR_BUSAN_LIB_API = "..."
+    KAKAO_REST_API_KEY = "..."      # 없어도 된다
+
+실행:
+    streamlit run streamlit_app.py
+"""
+
+import streamlit as st
+
+import library_map_app
+import seoul_library_map_app
+
+pages = st.navigation([
+    st.Page(seoul_library_map_app.main, title="서울 도서관 지도", url_path="seoul", default=True),
+    st.Page(library_map_app.main, title="부산 도서관 지도", url_path="busan"),
+])
+pages.run()

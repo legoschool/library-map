@@ -1,0 +1,21 @@
+{
+  "getLibraryInfo": {
+    "header": { "resultCode": "00", "resultMsg": "OK" },
+    "body": {
+      "numOfRows": 10,
+      "pageNo": 1,
+      "totalCount": 1,
+      "items": {
+        "item": [
+          {
+            "library_area": "강서구",
+            "library_nm": "강서기적의도서관",
+            "library_addr": "강서구 명지오션시티10로 80(명지동)",
+            "library_tel": "051-970-2317",
+            "library_hompage": "https://library.bsgangseo.go.kr/intro.php"
+          }
+        ]
+      }
+    }
+  }
+}
