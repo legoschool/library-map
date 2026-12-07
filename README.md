@@ -2,6 +2,8 @@
 
 멀티미디어 프로그래밍 기법 13주차 실습. 공공데이터 Open API로 도서관 주소를 받아 위도와 경도로 변환하고 지도에 표시한다.
 
+배포 주소: https://legoschool-library-map.streamlit.app
+
 | 파일 | 하는 일 |
 |---|---|
 | `streamlit_app.py` | 네 지역 지도를 한 사이트로 묶는 시작 파일 |
