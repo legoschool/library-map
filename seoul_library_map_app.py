@@ -111,7 +111,7 @@ def sidebar():
     has_key = bool(api.get_api_key())
     gu = st.sidebar.selectbox("자치구 선택", api.SEOUL_GU, index=0)
     basis = st.sidebar.radio("좌표 기준", [BASIS_GEOCODER, BASIS_API])
-    clicked = st.sidebar.button("도서관 조회", type="primary", use_container_width=True)
+    clicked = st.sidebar.button("도서관 조회", type="primary", width="stretch")
 
     st.sidebar.divider()
     st.sidebar.caption("API 연동 상태")
@@ -161,7 +161,7 @@ def main():
     columns = ["도서관명", "구분", "주소", "전화번호", "운영시간", "휴관일", "홈페이지", "위도", "경도"]
     if shown_basis == BASIS_GEOCODER:
         columns += ["좌표 정확도", "좌표 출처", "API 좌표와 차이(m)"]
-    st.dataframe(table[columns], hide_index=True, use_container_width=True,
+    st.dataframe(table[columns], hide_index=True, width="stretch",
                  column_config={"홈페이지": st.column_config.LinkColumn("홈페이지")})
 
 

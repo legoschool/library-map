@@ -87,7 +87,7 @@ def sidebar():
     has_key = bool(library_api.get_api_key())
     use_sample = st.sidebar.checkbox("예시 자료 사용", value=not has_key,
                                      help="인증키가 없을 때 강서구 예시 1곳으로 동작을 확인해요.")
-    clicked = st.sidebar.button("도서관 조회", type="primary", use_container_width=True)
+    clicked = st.sidebar.button("도서관 조회", type="primary", width="stretch")
 
     st.sidebar.divider()
     st.sidebar.caption("API 연동 상태")
@@ -131,7 +131,7 @@ def main():
         "lat": "위도", "lng": "경도", "level": "좌표 정확도", "source": "변환 방식"})
     st.dataframe(
         table[["도서관명", "주소", "전화번호", "홈페이지", "위도", "경도", "좌표 정확도", "변환 방식"]],
-        hide_index=True, use_container_width=True,
+        hide_index=True, width="stretch",
         column_config={"홈페이지": st.column_config.LinkColumn("홈페이지")},
     )
 
